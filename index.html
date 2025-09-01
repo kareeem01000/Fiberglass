@@ -3,992 +3,1357 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>شركة الفايبرجلاس المتكاملة | منتجات فايبرجلاس عالية الجودة</title>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <title>Fiberglass Pro | منتجات الفايبرجلاس عالية الجودة</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
     <style>
-        /* CSS Variables */
         :root {
-            --primary-color: #0d3b1e;
-            --secondary-color: #1e6b38;
-            --accent-color: #34a853;
-            --light-color: #f8f9fa;
-            --dark-color: #2d3436;
-            --text-color: #2d3436;
-            --gray-color: #636e72;
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --gold: #FFD700;
+            --light: #f8f9fa;
+            --dark: #2c3e50;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --success: #28a745;
+            --transition: all 0.3s ease;
             --shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-            --gradient: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            --radius: 10px;
+            --gradient: linear-gradient(135deg, #3498db 0%, #2c3e50 100%);
+            --gradient-accent: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
         }
-
-        /* Reset and Base Styles */
+        
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-        }
-
-        body {
             font-family: 'Tajawal', sans-serif;
-            line-height: 1.7;
-            color: var(--text-color);
-            background-color: var(--light-color);
-            direction: rtl;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: var(--light);
             overflow-x: hidden;
         }
-
-        a {
-            text-decoration: none;
-            color: inherit;
+        
+        html {
+            scroll-behavior: smooth;
         }
-
-        ul {
-            list-style: none;
-        }
-
-        img {
-            max-width: 100%;
-            height: auto;
-            display: block;
-        }
-
+        
         .container {
             width: 90%;
             max-width: 1200px;
             margin: 0 auto;
             padding: 0 15px;
         }
-
-        .section {
-            padding: 6rem 0;
-        }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 3.5rem;
-            color: var(--primary-color);
-            font-size: 2.5rem;
-            position: relative;
-            font-weight: 800;
-        }
-
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: -15px;
-            right: 50%;
-            transform: translateX(50%);
-            width: 100px;
-            height: 5px;
-            background: var(--gradient);
-            border-radius: 3px;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            padding: 0.9rem 2.2rem;
-            background: var(--gradient);
-            color: white;
-            border: none;
-            border-radius: 50px;
-            cursor: pointer;
-            transition: var(--transition);
-            font-weight: 700;
-            box-shadow: var(--shadow);
-        }
-
-        .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 7px 20px rgba(0, 0, 0, 0.2);
-        }
-
-        .btn i {
-            margin-right: 8px;
-        }
-
-        /* Header Styles */
+        
+        /* أنماط الهيدر */
         header {
             background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
             box-shadow: var(--shadow);
             position: fixed;
+            width: 100%;
             top: 0;
-            left: 0;
-            right: 0;
             z-index: 1000;
-            backdrop-filter: blur(5px);
+            transition: var(--transition);
         }
-
+        
         .header-container {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 1.2rem 0;
+            padding: 15px 0;
         }
-
+        
         .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
             display: flex;
             align-items: center;
-            gap: 12px;
         }
-
-        .logo-icon {
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        .logo i {
+            margin-left: 10px;
             font-size: 2rem;
-            color: var(--primary-color);
+            color: var(--secondary);
         }
-
-        .logo h1 {
-            color: var(--primary-color);
-            font-size: 1.8rem;
-            font-weight: 800;
-        }
-
-        .nav-menu {
+        
+        nav ul {
             display: flex;
+            list-style: none;
         }
-
-        .nav-item {
-            margin-left: 2rem;
-            position: relative;
+        
+        nav ul li {
+            margin-left: 25px;
         }
-
-        .nav-link {
-            color: var(--dark-color);
-            font-weight: 600;
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
             transition: var(--transition);
-            padding: 0.5rem 0;
             position: relative;
+            padding: 5px 0;
         }
-
-        .nav-link::after {
+        
+        nav ul li a::after {
             content: '';
             position: absolute;
             bottom: 0;
             right: 0;
             width: 0;
-            height: 3px;
-            background: var(--gradient);
+            height: 2px;
+            background-color: var(--secondary);
             transition: var(--transition);
-            border-radius: 3px;
         }
-
-        .nav-link:hover {
-            color: var(--primary-color);
+        
+        nav ul li a:hover {
+            color: var(--secondary);
         }
-
-        .nav-link:hover::after {
+        
+        nav ul li a:hover::after {
             width: 100%;
         }
-
-        .hamburger {
+        
+        .nav-toggle {
             display: none;
+            font-size: 1.5rem;
             cursor: pointer;
-            background: var(--gradient);
-            padding: 0.5rem;
-            border-radius: 5px;
+            color: var(--primary);
         }
-
-        .bar {
-            display: block;
-            width: 25px;
-            height: 3px;
-            margin: 5px auto;
-            background-color: white;
-            transition: var(--transition);
-        }
-
-        /* Hero Section */
+        
+        /* قسم البطل */
         .hero {
-            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1589923188937-cb64779f4abe?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2000&q=80') no-repeat center center/cover;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1590502509897-56b99cef82e3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
             height: 100vh;
-            color: white;
             display: flex;
             align-items: center;
+            color: white;
             text-align: center;
-            padding-top: 80px;
             position: relative;
+            overflow: hidden;
         }
-
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.3) 0%, rgba(231, 76, 60, 0.3) 100%);
+            z-index: 0;
+        }
+        
         .hero-content {
-            max-width: 900px;
+            max-width: 800px;
             margin: 0 auto;
-            animation: fadeIn 1s ease-in;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 1s ease;
         }
-
-        .hero-title {
+        
+        .hero h1 {
             font-size: 3.5rem;
-            margin-bottom: 1.5rem;
-            font-weight: 800;
-            line-height: 1.2;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
         }
-
-        .hero-desc {
+        
+        .hero p {
             font-size: 1.3rem;
-            margin-bottom: 2.5rem;
-            opacity: 0.9;
-            line-height: 1.8;
+            margin-bottom: 30px;
+            font-weight: 300;
         }
-
-        .hero-cta {
+        
+        .hero-buttons {
             display: flex;
             justify-content: center;
-            gap: 1rem;
+            gap: 15px;
+            flex-wrap: wrap;
         }
-
-        .btn-secondary {
-            background: transparent;
-            border: 2px solid white;
-        }
-
-        .btn-secondary:hover {
-            background: white;
-            color: var(--primary-color);
-        }
-
-        /* Features Section */
-        .features {
-            background-color: white;
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2.5rem;
-        }
-
-        .feature-card {
-            text-align: center;
-            padding: 2.5rem 1.5rem;
-            border-radius: 12px;
-            box-shadow: var(--shadow);
+        
+        /* الأزرار */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 28px;
+            background: var(--gradient);
+            color: white;
+            text-decoration: none;
+            border-radius: var(--radius);
+            font-weight: 600;
             transition: var(--transition);
-            background: white;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
         }
-
-        .feature-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            transform: translateX(-100%);
+            transition: var(--transition);
         }
-
-        .feature-icon {
-            font-size: 3rem;
-            color: var(--primary-color);
-            margin-bottom: 1.5rem;
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
         }
-
-        .feature-title {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            color: var(--primary-color);
+        
+        .btn:hover::before {
+            transform: translateX(0);
         }
-
-        .feature-desc {
-            color: var(--gray-color);
-            line-height: 1.7;
+        
+        .btn i {
+            margin-left: 8px;
         }
-
-        /* Products Section */
+        
+        .btn-accent {
+            background: var(--gradient-accent);
+        }
+        
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+        
+        .btn-outline:hover {
+            background-color: white;
+            color: var(--primary);
+        }
+        
+        /* الأقسام العامة */
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            font-weight: 700;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--secondary), var(--accent));
+            border-radius: 2px;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 20px auto 0;
+        }
+        
+        /* قسم المنتجات */
         .products-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 2.5rem;
+            gap: 30px;
         }
-
+        
         .product-card {
             background-color: white;
-            border-radius: 12px;
+            border-radius: var(--radius);
             overflow: hidden;
             box-shadow: var(--shadow);
             transition: var(--transition);
             position: relative;
         }
-
+        
         .product-card:hover {
             transform: translateY(-10px);
             box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
         }
-
+        
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: var(--accent);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+        
         .product-img {
             height: 220px;
             overflow: hidden;
             position: relative;
         }
-
+        
         .product-img img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: var(--transition);
+            transition: transform 0.5s ease;
         }
-
+        
         .product-card:hover .product-img img {
             transform: scale(1.1);
         }
-
-        .product-badge {
-            position: absolute;
-            top: 15px;
-            left: 15px;
-            background: var(--gradient);
-            color: white;
-            padding: 0.4rem 1rem;
-            border-radius: 50px;
-            font-weight: 600;
-            font-size: 0.9rem;
-        }
-
+        
         .product-info {
-            padding: 1.8rem;
+            padding: 25px;
         }
-
-        .product-title {
-            font-size: 1.5rem;
-            margin-bottom: 0.8rem;
-            color: var(--primary-color);
-            font-weight: 700;
+        
+        .product-info h3 {
+            margin-bottom: 12px;
+            color: var(--primary);
+            font-size: 1.3rem;
         }
-
-        .product-desc {
-            color: var(--gray-color);
-            margin-bottom: 1.5rem;
+        
+        .product-info p {
+            color: var(--gray);
+            margin-bottom: 20px;
             line-height: 1.7;
         }
-
+        
         .product-price {
-            display: block;
             font-weight: 700;
-            color: var(--secondary-color);
-            font-size: 1.2rem;
-            margin-bottom: 1.2rem;
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            display: block;
         }
-
-        /* Testimonials Section */
-        .testimonials {
-            background: linear-gradient(to right, #f7f9fb, #f1f5f8);
+        
+        .product-price span {
+            color: var(--accent);
+            font-size: 0.9rem;
+            text-decoration: line-through;
+            margin-left: 10px;
         }
-
-        .testimonials-grid {
+        
+        .product-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        /* قسم من نحن */
+        .about {
+            background-color: white;
+            position: relative;
+        }
+        
+        .about-content {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
         }
-
-        .testimonial-card {
-            background: white;
-            padding: 2rem;
-            border-radius: 12px;
+        
+        .about-img {
+            border-radius: var(--radius);
+            overflow: hidden;
             box-shadow: var(--shadow);
             position: relative;
         }
-
-        .testimonial-text {
-            color: var(--gray-color);
-            line-height: 1.8;
-            margin-bottom: 1.5rem;
-            font-style: italic;
-        }
-
-        .testimonial-author {
-            display: flex;
-            align-items: center;
-        }
-
-        .author-img {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            overflow: hidden;
-            margin-left: 15px;
-        }
-
-        .author-info h4 {
-            color: var(--primary-color);
-            margin-bottom: 0.3rem;
-        }
-
-        .author-info p {
-            color: var(--gray-color);
-            font-size: 0.9rem;
-        }
-
-        .quote-icon {
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            font-size: 3rem;
-            color: rgba(13, 59, 30, 0.1);
-        }
-
-        /* Contact Section */
-        .contact {
-            background: var(--gradient);
-            color: white;
-            position: relative;
-        }
-
-        .contact::before {
+        
+        .about-img::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url('https://images.unsplash.com/photo-1560472355-536de3962603?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2000&q=80') no-repeat center center/cover;
-            opacity: 0.1;
+            top: 15px;
+            right: 15px;
+            bottom: 15px;
+            left: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: var(--radius);
+            z-index: 1;
+            pointer-events: none;
         }
-
-        .contact .section-title {
-            color: white;
-            position: relative;
+        
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
         }
-
-        .contact-content {
-            text-align: center;
-            max-width: 800px;
-            margin: 0 auto;
-            position: relative;
-        }
-
-        .contact-desc {
-            font-size: 1.3rem;
-            margin-bottom: 2.5rem;
-            opacity: 0.9;
-        }
-
-        .phone-number {
-            display: inline-flex;
-            align-items: center;
-            font-size: 2rem;
-            font-weight: 800;
-            background: white;
-            color: var(--primary-color);
-            padding: 1.2rem 2.5rem;
-            border-radius: 12px;
-            margin-bottom: 2.5rem;
-            transition: var(--transition);
-            box-shadow: var(--shadow);
-        }
-
-        .phone-number:hover {
+        
+        .about-img:hover img {
             transform: scale(1.05);
         }
-
-        .phone-number i {
-            margin-left: 15px;
+        
+        .about-text h3 {
             font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--primary);
         }
-
-        .social-links {
+        
+        .about-text p {
+            margin-bottom: 20px;
+            line-height: 1.8;
+            color: var(--gray);
+        }
+        
+        .about-features {
+            margin-top: 30px;
+        }
+        
+        .feature {
             display: flex;
-            justify-content: center;
-            gap: 1.2rem;
-            margin-top: 2rem;
+            align-items: center;
+            margin-bottom: 15px;
         }
-
-        .social-link {
+        
+        .feature i {
+            width: 40px;
+            height: 40px;
+            background-color: var(--light);
+            color: var(--secondary);
+            border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            width: 50px;
-            height: 50px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            font-size: 1.3rem;
+            margin-left: 15px;
+            font-size: 1.2rem;
+        }
+        
+        /* قسم الاتصال */
+        .contact {
+            background-color: var(--light);
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        
+        .contact-form {
+            background-color: white;
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--primary);
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--radius);
+            font-size: 1rem;
             transition: var(--transition);
-            backdrop-filter: blur(5px);
         }
-
-        .social-link:hover {
-            background: white;
-            color: var(--primary-color);
-            transform: translateY(-5px);
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
         }
-
-        /* Footer */
+        
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: var(--primary);
+        }
+        
+        .contact-details {
+            margin-bottom: 40px;
+        }
+        
+        .contact-details p {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            font-size: 1.1rem;
+        }
+        
+        .contact-details i {
+            width: 40px;
+            height: 40px;
+            background-color: var(--light);
+            color: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .map-container {
+            height: 300px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        /* الفوتر */
         footer {
-            background-color: var(--dark-color);
+            background: var(--gradient);
             color: white;
-            padding: 4rem 0 2rem;
+            padding: 80px 0 30px;
+            position: relative;
         }
-
-        .footer-grid {
+        
+        .footer-container {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 3rem;
-            margin-bottom: 3rem;
+            gap: 40px;
+            margin-bottom: 50px;
         }
-
-        .footer-col h3 {
-            font-size: 1.5rem;
-            margin-bottom: 1.5rem;
+        
+        .footer-col h4 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
             position: relative;
-            padding-bottom: 0.8rem;
+            padding-bottom: 15px;
+            font-weight: 600;
         }
-
-        .footer-col h3::after {
+        
+        .footer-col h4::after {
             content: '';
             position: absolute;
             bottom: 0;
             right: 0;
             width: 50px;
             height: 3px;
-            background: var(--accent-color);
+            background: linear-gradient(to right, var(--accent), var(--gold));
+            border-radius: 3px;
         }
-
-        .footer-links li {
-            margin-bottom: 0.8rem;
+        
+        .footer-col p {
+            margin-bottom: 20px;
+            line-height: 1.8;
+            color: #ddd;
         }
-
-        .footer-links a {
-            color: #dfe6e9;
+        
+        .footer-col ul {
+            list-style: none;
+        }
+        
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-col ul li a {
+            color: #ddd;
+            text-decoration: none;
             transition: var(--transition);
+            display: inline-block;
         }
-
-        .footer-links a:hover {
+        
+        .footer-col ul li a:hover {
+            color: var(--gold);
+            transform: translateX(-5px);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
             color: white;
-            padding-right: 8px;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1.2rem;
         }
-
-        .footer-bottom {
+        
+        .social-icons a:hover {
+            background-color: var(--accent);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
             text-align: center;
-            padding-top: 2rem;
+            padding-top: 30px;
             border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ddd;
+            font-size: 0.9rem;
         }
-
-        /* Animations */
+        
+        /* تأثيرات للعناصر */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* أنيميشن */
         @keyframes fadeIn {
             from {
                 opacity: 0;
-                transform: translateY(30px);
+                transform: translateY(20px);
             }
             to {
                 opacity: 1;
                 transform: translateY(0);
             }
         }
-
-        /* Responsive Design */
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        /* أنماط الاستجابة */
         @media (max-width: 992px) {
-            .hero-title {
-                font-size: 2.8rem;
+            .about-content,
+            .contact-container {
+                grid-template-columns: 1fr;
             }
             
-            .section-title {
-                font-size: 2.2rem;
+            .about-img {
+                order: -1;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
             }
         }
-
+        
         @media (max-width: 768px) {
-            .hamburger {
+            .nav-toggle {
                 display: block;
-                z-index: 101;
             }
-
-            .hamburger.active .bar:nth-child(2) {
-                opacity: 0;
-            }
-
-            .hamburger.active .bar:nth-child(1) {
-                transform: translateY(8px) rotate(45deg);
-            }
-
-            .hamburger.active .bar:nth-child(3) {
-                transform: translateY(-8px) rotate(-45deg);
-            }
-
-            .nav-menu {
+            
+            nav {
                 position: fixed;
+                top: 70px;
                 right: -100%;
-                top: 0;
-                flex-direction: column;
-                background: white;
-                width: 70%;
-                height: 100vh;
-                text-align: right;
-                transition: 0.4s;
-                box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
-                padding: 6rem 2rem 2rem;
-                z-index: 100;
+                width: 280px;
+                height: calc(100vh - 70px);
+                background-color: white;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+                transition: var(--transition);
+                z-index: 999;
+                overflow-y: auto;
             }
-
-            .nav-menu.active {
+            
+            nav.active {
                 right: 0;
             }
-
-            .nav-item {
-                margin: 1.8rem 0;
+            
+            nav ul {
+                flex-direction: column;
+                padding: 30px;
             }
-
-            .hero-title {
+            
+            nav ul li {
+                margin: 0 0 20px 0;
+            }
+            
+            .hero h1 {
                 font-size: 2.3rem;
             }
-
-            .hero-desc {
+            
+            .hero p {
                 font-size: 1.1rem;
             }
-
-            .hero-cta {
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .hero-buttons {
                 flex-direction: column;
                 align-items: center;
             }
-
-            .section-title {
-                font-size: 2rem;
-            }
-
-            .phone-number {
-                font-size: 1.5rem;
-                padding: 1rem 1.8rem;
+            
+            .hero-buttons .btn {
+                width: 100%;
+                max-width: 250px;
+                margin-bottom: 10px;
             }
         }
-
+        
         @media (max-width: 576px) {
-            .logo h1 {
-                font-size: 1.5rem;
-            }
-            
-            .hero-title {
+            .hero h1 {
                 font-size: 2rem;
             }
             
-            .section {
-                padding: 4rem 0;
+            .btn {
+                padding: 12px 20px;
             }
             
-            .section-title {
+            .section-title h2 {
                 font-size: 1.8rem;
             }
             
-            .product-title, .feature-title {
-                font-size: 1.3rem;
+            .footer-container {
+                grid-template-columns: 1fr;
             }
+            
+            .contact-form {
+                padding: 25px;
+            }
+        }
+        
+        /* عناصر ديناميكية إضافية */
+        .price-ticker {
+            background: var(--gradient-accent);
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ticker-content {
+            display: inline-block;
+            padding-left: 100%;
+            animation: ticker 20s linear infinite;
+            white-space: nowrap;
+        }
+        
+        @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+        
+        .discount-badge {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            background: var(--gradient-accent);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transform: rotate(-20deg);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            z-index: 3;
+            animation: pulse 2s infinite;
+        }
+        
+        .egypt-flag {
+            display: inline-block;
+            width: 20px;
+            height: 15px;
+            background: linear-gradient(to bottom, #ce1126 0%, #ce1126 33%, white 33%, white 66%, #ce1126 66%, #ce1126 100%);
+            margin-left: 8px;
+            position: relative;
+            border: 1px solid #ccc;
+        }
+        
+        .egypt-flag::after {
+            content: '⚜️';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 8px;
+        }
+        
+        .testimonials {
+            background-color: white;
+            padding: 80px 0;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .testimonial-card {
+            background-color: var(--light);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            position: relative;
+            transition: var(--transition);
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .testimonial-card::before {
+            content: '"';
+            font-size: 5rem;
+            color: var(--light-gray);
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            line-height: 1;
+        }
+        
+        .testimonial-content {
+            margin-bottom: 20px;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-left: 15px;
+        }
+        
+        .author-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .author-info h4 {
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .author-info p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .stars {
+            color: var(--gold);
+            margin-top: 5px;
         }
     </style>
 </head>
 <body>
-    <!-- Header Section -->
+    <!-- شريط الأسعار -->
+    <div class="price-ticker">
+        <div class="ticker-content">
+            🎉 عروض خاصة: خصم 15% على جميع منتجات الفايبرجلاس لمدة محدودة! 🎉 استفد من العروض الآن قبل نفاد الكمية! 🎉
+        </div>
+    </div>
+
+    <!-- الهيدر -->
     <header>
         <div class="container header-container">
-            <div class="logo">
-                <div class="logo-icon"><i class="fas fa-cubes"></i></div>
-                <h1>الفايبرجلاس المتكاملة</h1>
+            <a href="#" class="logo">
+                <i class="fas fa-industry"></i>
+                Fiberglass<span>Pro</span>
+            </a>
+            <div class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
             </div>
-            <nav>
-                <ul class="nav-menu">
-                    <li class="nav-item"><a href="#home" class="nav-link">الرئيسية</a></li>
-                    <li class="nav-item"><a href="#features" class="nav-link">مميزاتنا</a></li>
-                    <li class="nav-item"><a href="#products" class="nav-link">المنتجات</a></li>
-                    <li class="nav-item"><a href="#testimonials" class="nav-link">آراء العملاء</a></li>
-                    <li class="nav-item"><a href="#contact" class="nav-link">اتصل بنا</a></li>
+            <nav id="nav">
+                <ul>
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#about">من نحن</a></li>
+                    <li><a href="#products">المنتجات</a></li>
+                    <li><a href="#testimonials">آراء العملاء</a></li>
+                    <li><a href="#contact">اتصل بنا</a></li>
                 </ul>
-                <div class="hamburger">
-                    <span class="bar"></span>
-                    <span class="bar"></span>
-                    <span class="bar"></span>
-                </div>
             </nav>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
+    <!-- قسم البطل -->
+    <section class="hero" id="home">
         <div class="container hero-content">
-            <h1 class="hero-title">الحلول المتكاملة لمنتجات الفايبرجلاس عالية الجودة</h1>
-            <p class="hero-desc">نوفر مجموعة واسعة من منتجات الفايبرجلاس المصنعة بأعلى المعايير العالمية لتلبية احتياجاتكم في مجالات الصناعة والبناء والزراعة</p>
-            <div class="hero-cta">
-                <a href="#products" class="btn"><i class="fas fa-box-open"></i> استكشف المنتجات</a>
-                <a href="#contact" class="btn btn-secondary"><i class="fas fa-phone"></i> اتصل بنا الآن</a>
+            <h1>منتجات فايبرجلاس عالية الجودة لجميع الصناعات</h1>
+            <p>حلول متينة ومتعددة الاستخدامات ومخصصة لاحتياجات عملك</p>
+            <div class="hero-buttons">
+                <a href="https://wa.me/201011188261" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> تواصل عبر واتساب</a>
+                <a href="#products" class="btn btn-accent">استكشف المنتجات</a>
+                <a href="#about" class="btn btn-outline">تعرف علينا</a>
             </div>
         </div>
     </section>
 
-    <!-- Features Section -->
-    <section id="features" class="section features">
+    <!-- قسم المنتجات -->
+    <section id="products">
         <div class="container">
-            <h2 class="section-title">لماذا تختارنا</h2>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-award"></i>
-                    </div>
-                    <h3 class="feature-title">جودة عالمية</h3>
-                    <p class="feature-desc">منتجاتنا مصنوعة بأعلى معايير الجودة باستخدام أحدث التقنيات والمواد الأولية الممتازة</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-truck-fast"></i>
-                    </div>
-                    <h3 class="feature-title">توصيل سريع</h3>
-                    <p class="feature-desc">خدمة توصيل سريعة وموثوقة لجميع أنحاء البلاد مع فريق متخصص في التغليف والنقل</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-headset"></i>
-                    </div>
-                    <h3 class="feature-title">دعم فني متكامل</h3>
-                    <p class="feature-desc">فريق دعم فني متاح على مدار الساعة لتقديم الاستشارات الفنية والرد على استفساراتكم</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-screwdriver-wrench"></i>
-                    </div>
-                    <h3 class="feature-title">حلول متكاملة</h3>
-                    <p class="feature-desc">نقدم حلولاً متكاملة تشمل التصميم والتصنيع والتركيب لجميع منتجات الفايبرجلاس</p>
-                </div>
+            <div class="section-title">
+                <h2>منتجاتنا</h2>
+                <p>اكتشف مجموعة واسعة من حلول الفايبرجلاس</p>
             </div>
-        </div>
-    </section>
-
-    <!-- Products Section -->
-    <section id="products" class="section">
-        <div class="container">
-            <h2 class="section-title">منتجاتنا</h2>
             <div class="products-grid">
-                <!-- Product 1 -->
-                <div class="product-card">
+                <div class="product-card fade-in">
+                    <div class="discount-badge">15%</div>
+                    <div class="product-badge">الأكثر مبيعاً</div>
                     <div class="product-img">
-                        <img src="https://images.unsplash.com/photo-1620749722121-2db0a2d6477f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" alt="خزانات الفايبرجلاس">
-                        <span class="product-badge">الأكثر مبيعاً</span>
+                        <img src="https://images.unsplash.com/photo-1621569046367-91b77d384d75?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="ألواح الفايبرجلاس">
                     </div>
                     <div class="product-info">
-                        <h3 class="product-title">خزانات الفايبرجلاس</h3>
-                        <p class="product-desc">خزانات مياه ومواد كيميائية مصنوعة من الفايبرجلاس عالي المتانة، مقاومة للصدأ والتآكل</p>
-                        <span class="product-price">أسعار تبدأ من 200 ج.م</span>
-                        <a href="#contact" class="btn"><i class="fas fa-shopping-cart"></i> اطلب الآن</a>
-                    </div>
-                </div>
-
-                <!-- Product 2 -->
-                <div class="product-card">
-                    <div class="product-img">
-                        <img src="https://images.unsplash.com/photo-1584350143692-486ad4c5f789?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" alt="أنابيب الفايبرجلاس">
-                    </div>
-                    <div class="product-info">
-                        <h3 class="product-title">أنابيب الفايبرجلاس</h3>
-                        <p class="product-desc">أنابيب عالية الجودة لمشاريع الري والصرف الصحي، متوفرة بمختلف المقاسات والضغوط</p>
-                        <span class="product-price">أسعار تبدأ من 25 ج.م</span>
-                        <a href="#contact" class="btn"><i class="fas fa-shopping-cart"></i> اطلب الآن</a>
-                    </div>
-                </div>
-
-                <!-- Product 3 -->
-                <div class="product-card">
-                    <div class="product-img">
-                        <img src="https://images.unsplash.com/photo-1590172205845-e470bf7ef5b1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" alt="ألواح الفايبرجلاس">
-                        <span class="product-badge">جديد</span>
-                    </div>
-                    <div class="product-info">
-                        <h3 class="product-title">ألواح الفايبرجلاس</h3>
-                        <p class="product-desc">ألواح متينة للبناء والصناعة، مقاومة للعوامل الجوية والمواد الكيميائية وبمختلف السماكات</p>
-                        <span class="product-price">أسعار تبدأ من 40 ر.س</span>
-                        <a href="#contact" class="btn"><i class="fas fa-shopping-cart"></i> اطلب الآن</a>
-                    </div>
-                </div>
-
-                <!-- Product 4 -->
-                <div class="product-card">
-                    <div class="product-img">
-                        <img src="https://images.unsplash.com/photo-1585008803743-0c7d12900567?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" alt="لفافات الفايبرجلاس">
-                    </div>
-                    <div class="product-info">
-                        <h3 class="product-title">لفافات الفايبرجلاس</h3>
-                        <p class="product-desc">لفافات عالية الجودة للعزل والبناء، بمختلف السماكات والأطوال ومقاومة للحرارة</p>
-                        <span class="product-price">أسعار تبدأ من 30 ر.س</span>
-                        <a href="#contact" class="btn"><i class="fas fa-shopping-cart"></i> اطلب الآن</a>
-                    </div>
-                </div>
-
-                <!-- Product 5 -->
-                <div class="product-card">
-                    <div class="product-img">
-                        <img src="https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" alt="قطع غيار الفايبرجلاس">
-                        <span class="product-badge">عرض خاص</span>
-                    </div>
-                    <div class="product-info">
-                        <h3 class="product-title">قطع غيار الفايبرجلاس</h3>
-                        <p class="product-desc">قطع غيار ومكونات مصنوعة من الفايبرجلاس لمختلف التطبيقات الصناعية والزراعية</p>
-                        <span class="product-price">أسعار تبدأ من 15 ر.س</span>
-                        <a href="#contact" class="btn"><i class="fas fa-shopping-cart"></i> اطلب الآن</a>
-                    </div>
-                </div>
-
-                <!-- Product 6 -->
-                <div class="product-card">
-                    <div class="product-img">
-                        <img src="https://images.unsplash.com/photo-1550147760-44c96bb236ba?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" alt="منتجات عزل الفايبرجلاس">
-                    </div>
-                    <div class="product-info">
-                        <h3 class="product-title">منتجات العزل</h3>
-                        <p class="product-desc">مواد عزل حراري وصوتي مصنوعة من الفايبرجلاس لمختلف التطبيقات الصناعية والمنزلية</p>
-                        <span class="product-price">أسعار تبدأ من 35 ر.س</span>
-                        <a href="#contact" class="btn"><i class="fas fa-shopping-cart"></i> اطلب الآن</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Testimonials Section -->
-    <section id="testimonials" class="section testimonials">
-        <div class="container">
-            <h2 class="section-title">آراء عملائنا</h2>
-            <div class="testimonials-grid">
-                <div class="testimonial-card">
-                    <div class="quote-icon"><i class="fas fa-quote-right"></i></div>
-                    <p class="testimonial-text">"تعاملت مع شركة الفايبرجلاس المتكاملة في مشروع الخزانات الكيميائية وكانت تجربة ممتازة. الجودة فائقة والخدمة سريعة، وأنصح الجميع بالتعامل معهم."</p>
-                    <div class="testimonial-author">
-                        <div class="author-img">
-                            <img src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="أحمد السعدي">
-                        </div>
-                        <div class="author-info">
-                            <h4>أحمد السعدي</h4>
-                            <p>مدير مصنع كيماويات</p>
+                        <h3>ألواح الفايبرجلاس</h3>
+                        <p>ألواح متينة وخفيفة الوزن لتطبيقات متنوعة، مقاومة للعوامل الجوية والتآكل</p>
+                        <span class="product-price" id="product1-price">2,300 ج.م <span>2,700 ج.م</span></span>
+                        <div class="product-actions">
+                            <a href="https://wa.me/201011188261?text=أرغب في الاستفسار عن ألواح الفايبرجلاس" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i></a>
+                            <a href="#contact" class="btn">اطلب الآن</a>
                         </div>
                     </div>
                 </div>
-                <div class="testimonial-card">
-                    <div class="quote-icon"><i class="fas fa-quote-right"></i></div>
-                    <p class="testimonial-text">"اشتريت خزانات مياه من الشركة منذ أكثر من 3 سنوات وما زالت بحالة ممتازة. فريق المبيعات محترف ويقدم استشارات قيمة، والسعر مناسب للجودة المقدمة."</p>
-                    <div class="testimonial-author">
-                        <div class="author-img">
-                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="سارة العبدالله">
-                        </div>
-                        <div class="author-info">
-                            <h4>سارة العبدالله</h4>
-                            <p>مالكة مزرعة دواجن</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="testimonial-card">
-                    <div class="quote-icon"><i class="fas fa-quote-right"></i></div>
-                    <p class="testimonial-text">"نحن نتعامل مع شركة الفайبرجلاس المتكاملة بشكل دائم في مصنعنا لتأمين جميع منتجات العزل. جودة المنتجات لا مثيل لها والدعم الفني متواصل."</p>
-                    <div class="testimonial-author">
-                        <div class="author-img">
-                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="محمد الشمري">
-                        </div>
-                        <div class="author-info">
-                            <h4>محمد الشمري</h4>
-                            <p>مدير مصنع ألبان</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="section contact">
-        <div class="container">
-            <h2 class="section-title">اتصل بنا</h2>
-            <div class="contact-content">
-                <p class="contact-desc">للاستفسارات والمبيعات، لا تتردد في الاتصال بنا على الرقم التالي أو زيارة معرضنا</p>
-                <a href="tel:+201011188261" class="phone-number"><i class="fas fa-phone"></i> 01011188261 </a>
-                <p class="contact-desc">متاحين من الساعة 8 صباحاً حتى 6 مساءً، من السبت إلى الخميس</p>
                 
-                <div class="social-links">
-                    <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
-                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
-                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                <div class="product-card fade-in">
+                    <div class="product-badge">جديد</div>
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1581093458797-5a90a9d256c9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="خزانات الفايبرجلاس">
+                    </div>
+                    <div class="product-info">
+                        <h3>خزانات الفايبرجلاس</h3>
+                        <p>خزانات تخزين مقاومة للتآكل للاستخدام الصناعي، بأحجام وتصميمات متنوعة</p>
+                        <span class="product-price" id="product2-price">15,000 ج.م</span>
+                        <div class="product-actions">
+                            <a href="https://wa.me/201011188261?text=أرغب في الاستفسار عن خزانات الفايبرجلاس" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i></a>
+                            <a href="#contact" class="btn">اطلب الآن</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card fade-in">
+                    <div class="discount-badge">10%</div>
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1595436020675-65478ab2ae4a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="أنابيب الفايبرجلاس">
+                    </div>
+                    <div class="product-info">
+                        <h3>أنابيب الفايبرجلاس</h3>
+                        <p>أنابيب عالية المتانة للسباكة والتطبيقات الصناعية، مقاومة للصدأ والتآكل</p>
+                        <span class="product-price" id="product3-price">4,500 ج.م <span>5,000 ج.م</span></span>
+                        <div class="product-actions">
+                            <a href="https://wa.me/201011188261?text=أرغب في الاستفسار عن أنابيب الفايبرجلاس" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i></a>
+                            <a href="#contact" class="btn">اطلب الآن</a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
+    <!-- قسم من نحن -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>من نحن</h2>
+                <p>تعرف على شركتنا ورسالتنا</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>نوفر حلول فايبرجلاس عالية الجودة</h3>
+                    <p>تعد Fiberglass Pro شركة رائدة في تصنيع وتوريد منتجات الفايبرجلاس عالية الجودة منذ عام 2005. مع عقود من الخبرة في الصناعة، بنينا سمعة طيبة في التميز والموثوقية.</p>
+                    <p>مهمتنا هي توفير حلول فايبرجلاس متينة ومتعددة الاستخدامات وفعالة من حيث التكلفة للشركات في مختلف الصناعات. نحن نفخر بالتزامنا بالحرفية الممتازة ورضا العملاء.</p>
+                    
+                    <div class="about-features">
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <div>نستخدم أعلى المواد جودة ونهتم بأدق التفاصيل</div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <div>فريق من الحرفيين المهرة ذوي الخبرة الطويلة</div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <div>ضمان شامل على جميع منتجاتنا وخدماتنا</div>
+                        </div>
+                    </div>
+                    
+                    <a href="#contact" class="btn">تواصل معنا</a>
+                </div>
+                <div class="about-img">
+                    <img src="https://images.unsplash.com/photo-1581093458797-5a90a9d256c9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="مصنعنا">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم آراء العملاء -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>آراء عملائنا</h2>
+                <p>ما يقوله عملاؤنا عن منتجاتنا وخدماتنا</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-content">
+                        "لقد استخدمت منتجات الفايبرجلاس من هذه الشركة لمشروعي الأخير وكانت النتيجة مذهلة. الجودة عالية والسعر معقول."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="عميل">
+                        </div>
+                        <div class="author-info">
+                            <h4>محمد أحمد</h4>
+                            <p>مقاول بناء</p>
+                            <div class="stars">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-content">
+                        "تعاملت مع العديد من شركات الفايبرجلاس، ولكن هذه الشركة تقدم منتجات عالية الجودة بأسعار تنافسية. أنصح بالتعامل معهم."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="عميلة">
+                        </div>
+                        <div class="author-info">
+                            <h4>سارة محمود</h4>
+                            <p>مهندسة ديكور</p>
+                            <div class="stars">★★★★☆</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-content">
+                        "الخدمة سريعة والمنتجات متينة واستمرت لفترة طويلة. شكرًا لفريق العمل المحترف على الدعم والجودة."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <img src="https://randomuser.me/api/portraits/men/67.jpg" alt="عميل">
+                        </div>
+                        <div class="author-info">
+                            <h4>أحمد السيد</h4>
+                            <p>صاحب مصنع</p>
+                            <div class="stars">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الاتصال -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>اتصل بنا</h2>
+                <p>تواصل معنا للاستفسارات والعروض</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-form">
+                    <h3>أرسل رسالة</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">اسمك</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">بريدك الإلكتروني</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">رقم الهاتف</label>
+                            <input type="tel" id="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">رسالتك</label>
+                            <textarea id="message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">أرسل الرسالة</button>
+                    </form>
+                </div>
+                <div class="contact-info">
+                    <h3>معلومات الاتصال</h3>
+                    <div class="contact-details">
+                        <p><i class="fas fa-phone"></i> <a href="tel:01011188261" style="color: inherit;">01011188261</a></p>
+                        <p><i class="fab fa-whatsapp"></i> <a href="https://wa.me/201011188261" style="color: inherit;">واتساب: 01011188261</a></p>
+                        <p><i class="fas fa-envelope"></i> info@fiberglasspro.com</p>
+                        <p><i class="fas fa-map-marker-alt"></i> 123 شارع مصطفى النحاس، مدينة نصر، القاهرة <span class="egypt-flag"></span></p>
+                    </div>
+                    
+                    <h3 style="margin-top: 30px;">موقعنا</h3>
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d110502.60389525196!2d31.340857382246253!3d30.059608096886005!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14583fa60b21beeb%3A0x79dfb296e8423bba!2sCairo%20Governorate!5e0!3m2!1sen!2seg!4v1689265706373!5m2!1sen!2seg" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
     <footer>
         <div class="container">
-            <div class="footer-grid">
+            <div class="footer-container">
                 <div class="footer-col">
-                    <h3>عن الشركة</h3>
-                    <p>شركة الفايبرجلاس المتكاملة رائدة في مجال تصنيع وتوريد منتجات الفايبرجلاس منذ عام 2005، نقدم حلولاً مبتكرة وجودة لا تضاهى.</p>
+                    <h4>Fiberglass Pro</h4>
+                    <p>نوفر منتجات فايبرجلاس عالية الجودة لجميع الصناعات منذ عام 2005. متانة، تنوع، وتميز في كل منتج.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
                 </div>
                 <div class="footer-col">
-                    <h3>روابط سريعة</h3>
-                    <ul class="footer-links">
+                    <h4>روابط سريعة</h4>
+                    <ul>
                         <li><a href="#home">الرئيسية</a></li>
-                        <li><a href="#features">مميزاتنا</a></li>
+                        <li><a href="#about">من نحن</a></li>
                         <li><a href="#products">المنتجات</a></li>
                         <li><a href="#testimonials">آراء العملاء</a></li>
                         <li><a href="#contact">اتصل بنا</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
-                    <h3>منتجاتنا</h3>
-                    <ul class="footer-links">
-                        <li><a href="#">خزانات الفايبرجلاس</a></li>
-                        <li><a href="#">أنابيب الفايبرجلاس</a></li>
-                        <li><a href="#">ألواح الفايبرجلاس</a></li>
-                        <li><a href="#">لفافات الفايبرجلاس</a></li>
-                        <li><a href="#">مواد العزل</a></li>
+                    <h4>معلومات الاتصال</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> 01011188261</li>
+                        <li><i class="fab fa-whatsapp"></i> 01011188261</li>
+                        <li><i class="fas fa-envelope"></i> info@fiberglasspro.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 شارع مصطفى النحاس، مدينة نصر، القاهرة <span class="egypt-flag"></span></li>
                     </ul>
                 </div>
                 <div class="footer-col">
-                    <h3>معلومات الاتصال</h3>
-                    <ul class="footer-links">
-                        <li><i class="fas fa-map-marker-alt"></i> القاهرة مدينه نصر الحي الثامن ، جمهورية مصر العربية</li>
-                        <li><i class="fas fa-phone"></i> 01011188261 </li>
-                        <li><i class="fas fa-envelope"></i> info@fiberglass.com</li>
+                    <h4>ساعات العمل</h4>
+                    <ul>
+                        <li>السبت - الخميس: 9 ص - 5 م</li>
+                        <li>الجمعة: مغلق</li>
                     </ul>
+                    <div class="whatsapp-contact" style="margin-top: 20px;">
+                        <a href="https://wa.me/201011188261" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> تواصل عبر واتساب</a>
+                    </div>
                 </div>
             </div>
-            <div class="footer-bottom">
-                <p>© 2023 شركة الفايبرجلاس المتكاملة. جميع الحقوق محفوظة.</p>
+            <div class="copyright">
+                <p>&copy; 2023 Fiberglass Pro. جميع الحقوق محفوظة. <span class="egypt-flag"></span></p>
             </div>
         </div>
     </footer>
 
-    <!-- JavaScript -->
     <script>
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                
-                const targetId = this.getAttribute('href');
-                const targetElement = document.querySelector(targetId);
-                
-                if (targetElement) {
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 80,
-                        behavior: 'smooth'
-                    });
-                    
-                    // Close mobile menu if open
-                    hamburger.classList.remove('active');
-                    navMenu.classList.remove('active');
-                }
+        // تبديل التنقل للجوال
+        const navToggle = document.getElementById('navToggle');
+        const nav = document.getElementById('nav');
+        
+        navToggle.addEventListener('click', () => {
+            nav.classList.toggle('active');
+        });
+        
+        // إغلاق تنقل الجوال عند النقر على رابط
+        const navLinks = document.querySelectorAll('nav ul li a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('active');
             });
         });
-
-        // Mobile menu toggle
-        const hamburger = document.querySelector('.hamburger');
-        const navMenu = document.querySelector('.nav-menu');
         
-        hamburger.addEventListener('click', () => {
-            hamburger.classList.toggle('active');
-            navMenu.classList.toggle('active');
-        });
-
-        // Close menu when clicking outside
-        document.addEventListener('click', (e) => {
-            if (!hamburger.contains(e.target) && !navMenu.contains(e.target)) {
-                hamburger.classList.remove('active');
-                navMenu.classList.remove('active');
-            }
-        });
-
-        // Header background on scroll
-        window.addEventListener('scroll', () => {
+        // التحقق من صحة النموذج
+        const contactForm = document.getElementById('contactForm');
+        
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const phone = document.getElementById('phone').value;
+                const message = document.getElementById('message').value;
+                
+                if (name && email && phone && message) {
+                    alert('شكرًا لك على رسالتك! سنتواصل معك قريبًا.');
+                    contactForm.reset();
+                } else {
+                    alert('يرجى ملء جميع الحقول.');
+                }
+            });
+        }
+        
+        // تأثير الظهور عند التمرير
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        function checkFade() {
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', checkFade);
+        window.addEventListener('load', checkFade);
+        
+        // تغيير نمط الهيدر عند التمرير
+        window.addEventListener('scroll', function() {
             const header = document.querySelector('header');
-            if (window.scrollY > 100) {
-                header.style.background = 'rgba(255, 255, 255, 0.95)';
-                header.style.boxShadow = '0 4px 10px rgba(0, 0, 0, 0.1)';
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
             } else {
-                header.style.background = 'white';
-                header.style.boxShadow = '0 4px 6px rgba(0, 0, 0, 0.1)';
+                header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+                header.style.background = 'rgba(255, 255, 255, 0.95)';
             }
         });
+        
+        // تحديث الأسعار بشكل ديناميكي بالجنيه المصري
+        function updatePrices() {
+            const products = [
+                { id: 'product1-price', price: 2300, oldPrice: 2700 },
+                { id: 'product2-price', price: 15000 },
+                { id: 'product3-price', price: 4500, oldPrice: 5000 }
+            ];
+            
+            products.forEach(product => {
+                const element = document.getElementById(product.id);
+                if (element) {
+                    if (product.oldPrice) {
+                        element.innerHTML = `${product.price.toLocaleString('ar-EG')} ج.م <span>${product.oldPrice.toLocaleString('ar-EG')} ج.م</span>`;
+                    } else {
+                        element.innerHTML = `${product.price.toLocaleString('ar-EG')} ج.م`;
+                    }
+                }
+            });
+        }
+        
+        // تحديث الأسعار عند تحميل الصفحة
+        window.addEventListener('load', updatePrices);
+        
+        // مؤثرات للأسعار
+        function animatePrices() {
+            const prices = document.querySelectorAll('.product-price');
+            prices.forEach(price => {
+                price.addEventListener('mouseover', () => {
+                    price.style.transform = 'scale(1.05)';
+                    price.style.transition = 'transform 0.3s ease';
+                });
+                
+                price.addEventListener('mouseout', () => {
+                    price.style.transform = 'scale(1)';
+                });
+            });
+        }
+        
+        window.addEventListener('load', animatePrices);
+        
+        // عد تنازلي للعرض
+        function createCountdown() {
+            const countdownElement = document.createElement('div');
+            countdownElement.style.background = 'linear-gradient(135deg, #e74c3c 0%, #c0392b 100%)';
+            countdownElement.style.color = 'white';
+            countdownElement.style.padding = '10px';
+            countdownElement.style.textAlign = 'center';
+            countdownElement.style.fontWeight = '600';
+            countdownElement.style.marginTop = '20px';
+            countdownElement.style.borderRadius = '5px';
+            countdownElement.id = 'countdown';
+            
+            const heroContent = document.querySelector('.hero-content');
+            if (heroContent) {
+                heroContent.appendChild(countdownElement);
+                
+                // تاريخ انتهاء العرض (3 أيام من الآن)
+                const countdownDate = new Date();
+                countdownDate.setDate(countdownDate.getDate() + 3);
+                
+                function updateCountdown() {
+                    const now = new Date().getTime();
+                    const distance = countdownDate - now;
+                    
+                    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                    
+                    document.getElementById("countdown").innerHTML = `⏰ العرض ينتهي خلال: ${days} أيام ${hours} ساعات ${minutes} دقائق ${seconds} ثواني`;
+                    
+                    if (distance < 0) {
+                        clearInterval(countdownTimer);
+                        document.getElementById("countdown").innerHTML = "انتهى العرض";
+                    }
+                }
+                
+                updateCountdown();
+                const countdownTimer = setInterval(updateCountdown, 1000);
+            }
+        }
+        
+        window.addEventListener('load', createCountdown);
     </script>
 </body>
 </html>
